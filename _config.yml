@@ -23,16 +23,3 @@ toc:
   enabled: true
   h_min: 1
   h_max: 3
-
-defaults:
-  - scope:
-      path: "lib"
-      type: pages
-    values:
-      layout: post
-
-  - scope:
-      path: "uni"
-      type: pages
-    values:
-      layout: post
