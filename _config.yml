@@ -1,4 +1,4 @@
-remote_theme: just-the-docs/just-the-docs
+remote_theme: sighingnow/jekyll-gitbook
 
 # 插件
 plugins:
@@ -10,21 +10,16 @@ description: ヾ(≧▽≦*)o
 url: https://eofitg.github.io
 baseurl: /Study-Journal
 
-# 搜索
-search_enabled: true
+# Markdown
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+  auto_ids: true
+  syntax_highlighter: rouge
 
-# 标题锚点（悬停可复制链接）
-heading_anchors: true
-
-# 配色（light 是浅色，想用深色改成 dark）
-color_scheme: dark
-
-# 导航侧边栏默认开启
-nav_enabled: true
-
-defaults:
-  - scope:
-      path: ""
-      type: pages
-    values:
-      layout: mathjax
+# 目录
+toc:
+  enabled: true
+  h_min: 1
+  h_max: 3
