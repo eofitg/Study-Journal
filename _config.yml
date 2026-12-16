@@ -18,8 +18,6 @@ kramdown:
   auto_ids: true
   syntax_highlighter: rouge
 
-syntax_highlighter_style: github
-
 # 目录
 toc:
   enabled: true
