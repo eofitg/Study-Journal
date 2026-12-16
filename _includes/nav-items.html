@@ -1,0 +1,42 @@
+
+{% assign children = include.pages | where: "parent", include.parent | sort: "nav_order" %}
+
+{% for item in children %}
+
+{% assign item_children = include.pages | where: "parent", item.title | sort: "nav_order" %}
+
+{% capture item_classes %}
+chapter
+{% if item.url == page.url %}active{% endif %}
+{% if item_children.size > 0 and page.dir contains item.dir %}open{% endif %}
+{% endcapture %}
+
+<li class="{{ item_classes | strip | replace: '  ', ' ' }}"
+    data-level="{{ forloop.index }}"
+    data-path="{{ item.url | relative_url }}">
+
+  <a href="{{ item.url | relative_url }}"
+     onclick="pageScrollToTop(this)">
+    {{ item.title | escape }}
+  </a>
+
+  {% if item_children.size > 0 %}
+  <ul class="articles">
+    {% include nav-items.html
+    pages=include.pages
+    parent=item.title
+    %}
+  </ul>
+  {% endif %}
+
+  {% if site.toc.enabled and page.url == item.url %}
+  {% include toc.html
+  html=content
+  h_min=site.toc.h_min
+  h_max=site.toc.h_max
+  %}
+  {% endif %}
+
+</li>
+
+{% endfor %}
