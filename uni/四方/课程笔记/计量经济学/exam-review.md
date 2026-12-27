@@ -101,7 +101,7 @@ $$
 - **假设二**：解释变量 $X$ 在所抽取的样本中具有**变异性**，随着样本容量的无限增加，解释变量 $X$ 的样本方差趋于一**有限常数**，即
 
   $$
-  \plim_{n \rightarrow \infty} \sum_{i=1}^n {(X_i-\bar X)^2/n} \rightarrow Q
+  \underset{n\to\infty}{\text{Plim}} \sum_{i=1}^n {(X_i-\bar X)^2/n} \rightarrow Q
   $$
 
 - **假设三**：给定解释变量 $X$ 的任何值，随机干扰项的**均值为零**，即
